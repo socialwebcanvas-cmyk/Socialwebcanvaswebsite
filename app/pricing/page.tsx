@@ -164,16 +164,6 @@ export default function Pricing() {
           </div>
         </section>
       </div>
-
-      <a
-        aria-label="Chat with us on WhatsApp"
-        className="whatsapp-float"
-        href={`https://wa.me/${WHATSAPP_NUMBER}`}
-        rel="noopener noreferrer"
-        target="_blank"
-      >
-        <WhatsAppIcon />
-      </a>
     </>
   );
 }
