@@ -111,6 +111,8 @@ export default function Home() {
     <>
       <div className="home-hero-wallpaper">
         <section className="hero section-wrap">
+          <span aria-hidden="true" className="hero-spark one">✳</span>
+          <span aria-hidden="true" className="hero-spark two">✳</span>
           <div className="hero-kicker"><span className="status-dot" /> DIGITAL SOLUTIONS FOR MODERN BUSINESSES</div>
           <h1>No Website? You&apos;re<br className="desktop-break" /> Losing Clients <span>Daily.</span></h1>
           <p className="hero-description">
@@ -119,7 +121,7 @@ export default function Home() {
           </p>
           <div className="hero-actions">
             <Link className="button button-lime" href="/contact">Let&apos;s build your website <span aria-hidden="true">↗</span></Link>
-            <Link className="text-link" href="#work">Explore our ideas <span aria-hidden="true">↓</span></Link>
+            <Link className="button button-dark" href="#work">Explore our ideas <span aria-hidden="true">↓</span></Link>
           </div>
           <div className="hero-highlights">
             <span><i aria-hidden="true">✳</i> Designed around your business</span>
