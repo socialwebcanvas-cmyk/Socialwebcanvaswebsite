@@ -1,15 +1,21 @@
 import Link from "next/link";
-
-const projectTypes = ["A new website", "A redesign", "Branding", "Something else"];
+import ContactForm from "./ContactForm";
 
 export default function Contact() {
   return (
     <>
-      <section className="contact-hero section-wrap">
-        <div className="hero-kicker"><span className="status-dot" /> YOUR NEXT GOOD THING STARTS HERE</div>
-        <h1>Tell us what<br />you&apos;re <span>building.</span></h1>
-        <p className="hero-description">A fresh idea, a big question, or just a little curiosity—we&apos;re all ears. Tell us a bit about it.</p>
-      </section>
+      <div className="page-hero-band">
+        <section className="contact-hero section-wrap">
+          <div className="hero-kicker"><span className="status-dot" /> YOUR NEXT GOOD THING STARTS HERE</div>
+          <h1>Tell us what<br />you&apos;re <span>building.</span></h1>
+          <p className="hero-description">A fresh idea, a big question, or just a little curiosity—we&apos;re all ears. Tell us a bit about it.</p>
+          <div className="page-hero-highlights">
+            <span><i aria-hidden="true">✳</i> Friendly, no-pressure chat</span>
+            <span><i aria-hidden="true">✳</i> Clear next steps</span>
+            <span><i aria-hidden="true">✳</i> Gujarat, India — working worldwide</span>
+          </div>
+        </section>
+      </div>
       <section className="contact-section section-wrap">
         <div className="contact-card">
           <div className="contact-card-intro">
@@ -18,21 +24,7 @@ export default function Contact() {
             <p>Share a little about your project and we&apos;ll be in touch to set up a friendly, no-pressure chat.</p>
             <div className="contact-promise"><span>✳</span><p><strong>Good conversations, no commitments.</strong><br />We&apos;ll help you find the right next step.</p></div>
           </div>
-          <form action="mailto:socialwebcanvas@gmail.com" className="contact-form" encType="text/plain" method="post">
-            <label htmlFor="name">Your name <span>*</span></label>
-            <input autoComplete="name" id="name" name="Name" placeholder="What should we call you?" required />
-            <label htmlFor="email">Email address <span>*</span></label>
-            <input autoComplete="email" id="email" name="Email" placeholder="you@example.com" required type="email" />
-            <label htmlFor="project">What are you looking for?</label>
-            <select defaultValue="" id="project" name="Project">
-              <option disabled value="">Choose one (or don&apos;t!)</option>
-              {projectTypes.map((type) => <option key={type}>{type}</option>)}
-            </select>
-            <label htmlFor="message">A little about your project <span>*</span></label>
-            <textarea id="message" name="Message" placeholder="Tell us what you're dreaming up..." required rows={4} />
-            <button className="button button-lime form-submit" type="submit">Send your note <span aria-hidden="true">↗</span></button>
-            <p className="form-note">Your email app will open with your note ready to send.</p>
-          </form>
+          <ContactForm />
         </div>
       </section>
       <section className="contact-details section-wrap">
