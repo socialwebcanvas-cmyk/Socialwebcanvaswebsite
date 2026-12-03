@@ -5,7 +5,7 @@ import { useState } from "react";
 const projectTypes = ["A new website", "A redesign", "Branding", "Something else"];
 
 export default function ContactForm() {
-  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "activation" | "error">("idle");
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -13,21 +13,31 @@ export default function ContactForm() {
     const data = new FormData(form);
     setStatus("sending");
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch("https://formsubmit.co/ajax/199232e57002facc1d5b27b8e7287fd7", {
         body: JSON.stringify({
-          botcheck: data.get("botcheck") ? "filled" : "",
+          _autoresponse:
+            "Thanks for reaching out to SocialWebCanvas! We received your note and will reply from socialwebcanvas@gmail.com soon. ✳",
+          _captcha: "false",
+          // FormSubmit's honeypot — bots fill the hidden field, humans never do.
+          _honey: data.get("botcheck") ? "filled" : "",
+          _subject: `New project enquiry — ${data.get("project") || "General"} — from ${data.get("name")}`,
+          _template: "table",
           email: data.get("email"),
           message: data.get("message"),
           name: data.get("name"),
-          project: data.get("project"),
+          project: data.get("project") || "Not specified",
         }),
-        headers: { "Content-Type": "application/json" },
+        headers: { Accept: "application/json", "Content-Type": "application/json" },
         method: "POST",
       });
       const result = await response.json();
-      if (response.ok && result.success) {
+      const messageText = typeof result.message === "string" ? result.message : "";
+
+      if (response.ok && (result.success === "true" || result.success === true)) {
         setStatus("success");
         form.reset();
+      } else if (response.ok && /activat|confirm/i.test(messageText)) {
+        setStatus("activation");
       } else {
         setStatus("error");
       }
@@ -56,6 +66,8 @@ export default function ContactForm() {
       </button>
       {status === "success" ? (
         <p className="form-note form-success">✳ Thank you! Your note is on its way to socialwebcanvas@gmail.com — we&apos;ll reply soon.</p>
+      ) : status === "activation" ? (
+        <p className="form-note form-success">📩 One last step: open socialwebcanvas@gmail.com and click the activation link from FormSubmit — then send your note again.</p>
       ) : status === "error" ? (
         <p className="form-note form-error">Something went wrong — please email us directly at socialwebcanvas@gmail.com.</p>
       ) : (
