@@ -3,8 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import GalleryImage from "./GalleryImage";
 import type { Demo } from "./demo/demos";
-import { photoSrc } from "./demo/demos";
 
 const WHATSAPP_NUMBER = "916351769681";
 
@@ -93,7 +93,7 @@ export default function DemoViewer({ demo, photos, onBack, onClose }: Props) {
               <div className="viewer-photos">
                 {photos.map((photo) => (
                   <div className="viewer-photo" key={photo.image}>
-                    <Image alt={photo.alt} fill sizes="(max-width: 900px) 50vw, 380px" src={photoSrc(photo.image)} />
+                    <GalleryImage alt={photo.alt} image={photo.image} sizes="(max-width: 900px) 50vw, 380px" />
                   </div>
                 ))}
               </div>

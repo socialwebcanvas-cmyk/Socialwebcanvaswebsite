@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import DemoViewer from "./DemoViewer";
-import { demos, photoAlts, photoSrc, relatedPhotos } from "./demo/demos";
+import GalleryImage from "./GalleryImage";
+import { demos, photoAlts, relatedPhotos } from "./demo/demos";
 
 const WHATSAPP_NUMBER = "916351769681";
 
@@ -73,12 +74,11 @@ function Carousel({ project }: { project: Project }) {
       <div className="gallery-track" style={{ transform: `translateX(-${index * 100}%)` }}>
         {slides.map((slide) => (
           <div className="gallery-slide" key={slide.image}>
-            <Image
+            <GalleryImage
               alt={slide.alt}
               className="project-photo"
-              fill
+              image={slide.image}
               sizes="(max-width: 900px) 100vw, 680px"
-              src={photoSrc(slide.image)}
             />
           </div>
         ))}
