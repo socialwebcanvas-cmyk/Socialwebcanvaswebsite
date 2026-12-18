@@ -189,6 +189,7 @@ button.project-card { width: 100%; padding: 0; border: 0; background: none; colo
   .gallery-nav { width: 34px; height: 34px; }
   .gallery-info { padding: 20px; }
   .gallery-actions .button { width: 100%; }
+  .demo-viewer-brand { display: none; }
 }
 .work-cta { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 53px; padding-top: 23px; border-top: 1px solid rgba(255,255,255,.14); }
 .work-cta p { margin: 0; color: #e3e8df; font-family: var(--display); font-size: 17px; font-weight: 600; letter-spacing: -.4px; }
@@ -562,6 +563,7 @@ button.project-card { width: 100%; padding: 0; border: 0; background: none; colo
 @media (max-width: 440px) {
   .footer-main { grid-template-columns: 1fr; gap: 28px; }
   .hero-spark { display: none; }
+  .footer-address a, .detail-value { word-break: break-word; }
 }
 
 @media (max-width: 440px) {
