@@ -117,6 +117,7 @@ function Carousel({ project }: { project: Project }) {
 export default function ProjectGallery() {
   const [active, setActive] = useState<number | null>(null);
   const [mode, setMode] = useState<"photos" | "demo">("photos");
+  const [expanded, setExpanded] = useState(false);
 
   const close = useCallback(() => {
     setActive(null);
@@ -143,10 +144,12 @@ export default function ProjectGallery() {
     [project],
   );
 
+  const visible = expanded ? catalog : catalog.slice(0, 6);
+
   return (
     <>
       <div className="project-grid">
-        {catalog.map((item, index) => (
+        {visible.map((item, index) => (
           <button
             aria-label={`View ${item.title} demo photos`}
             className="project-card"
@@ -174,6 +177,18 @@ export default function ProjectGallery() {
             </div>
           </button>
         ))}
+      </div>
+
+      <div className="view-more-row">
+        {expanded ? (
+          <button className="button button-dark view-less" onClick={() => setExpanded(false)} type="button">
+            Show less <span aria-hidden="true">↑</span>
+          </button>
+        ) : (
+          <button className="button button-lime" onClick={() => setExpanded(true)} type="button">
+            View more businesses <span aria-hidden="true">↓</span>
+          </button>
+        )}
       </div>
 
       {project && mode === "demo" && demo ? (

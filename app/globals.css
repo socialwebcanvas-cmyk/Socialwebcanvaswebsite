@@ -192,6 +192,9 @@ button.project-card { width: 100%; padding: 0; border: 0; background: none; colo
   .demo-viewer-brand { display: none; }
 }
 .work-cta { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 53px; padding-top: 23px; border-top: 1px solid rgba(255,255,255,.14); }
+.view-more-row { display: flex; justify-content: center; margin-top: 42px; }
+.view-more-row .view-less { border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.05); }
+.view-more-row .view-less:hover { background: rgba(255,255,255,.1); }
 .work-cta p { margin: 0; color: #e3e8df; font-family: var(--display); font-size: 17px; font-weight: 600; letter-spacing: -.4px; }
 
 @keyframes projectCardReveal {
@@ -380,12 +383,13 @@ button.project-card { width: 100%; padding: 0; border: 0; background: none; colo
   .hero { padding-top: 118px; }
 }
 @media (max-width: 760px) {
-  /* Keep the decorative watermarks much fainter on small screens */
-  .home-hero-wallpaper::before { opacity: .028; }
-  .home-hero-wallpaper::after { font-size: 230px; color: rgba(215,244,119,.03); }
-  .services-section::after, .dark-band::after { font-size: 190px; bottom: -70px; left: -40px; color: rgba(215,244,119,.03); }
-  .site-footer::after { font-size: 180px; color: rgba(215,244,119,.03); }
-  .intro-band::after { font-size: 210px; color: rgba(149,169,107,.07); }
+  /* No decorative watermarks on small screens — clean, readable backgrounds */
+  .home-hero-wallpaper::before,
+  .home-hero-wallpaper::after,
+  .services-section::after,
+  .dark-band::after,
+  .site-footer::after,
+  .intro-band::after { display: none; }
   .section-wrap { width: min(100% - 40px, 560px); }
   .header-inner { width: calc(100% - 40px); height: 70px; }
   .brand img { width: 101px; height: 66px; }
