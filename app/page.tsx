@@ -1,80 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
-
-const projects = [
-  {
-    image: "restaurant",
-    alt: "Warm, welcoming neighborhood restaurant and bakery",
-    description: "An inviting bakery website with a menu, ordering, and location details.",
-    title: "Restaurant & Bakery",
-  },
-  {
-    image: "jewellery",
-    alt: "Gold jewelry displayed against a soft neutral background",
-    description: "A refined jewellery shop for signature pieces and new collections.",
-    title: "Jewellery",
-  },
-  {
-    image: "estate",
-    alt: "Welcoming modern home surrounded by greenery",
-    description: "Property listings, neighbourhood highlights, and agent profiles.",
-    title: "Real Estate",
-  },
-  {
-    image: "burger",
-    alt: "Gourmet double cheeseburger ready to serve",
-    description: "A bold burger-shop site with delicious menus, combos, and directions.",
-    title: "Burger Store",
-  },
-  {
-    image: "gym",
-    alt: "Modern gym with a full row of dumbbells",
-    description: "Class schedules, trainer profiles, and a clear membership sign-up.",
-    title: "Gym & Fitness",
-  },
-  {
-    image: "rooms",
-    alt: "Bright, comfortable contemporary hotel room",
-    description: "Elegant accommodation pages that make booking feel effortless.",
-    title: "Hotels & Stays",
-  },
-  {
-    image: "fashion",
-    alt: "Fashion shopper exploring a stylish clothing collection",
-    description: "A standout collection for new arrivals, styling, and easy shopping.",
-    title: "Fashion & Apparel",
-  },
-  {
-    image: "grocery",
-    alt: "Colorful fresh produce at a neighborhood grocery",
-    description: "Fresh product listings, simple shopping, and speedy home delivery.",
-    title: "Grocery Store",
-  },
-  {
-    image: "salon",
-    alt: "Modern salon interior prepared for a client",
-    description: "A beautiful salon showcase with services, prices, and online booking.",
-    title: "Salon & Spa",
-  },
-  {
-    image: "professional",
-    alt: "Professional team collaborating at a business meeting",
-    description: "A polished, trustworthy online home for professional services.",
-    title: "Professional Services",
-  },
-  {
-    image: "portfolio",
-    alt: "Creative website displayed on a desktop computer",
-    description: "A personal portfolio to help students and professionals stand out.",
-    title: "Personal Portfolio",
-  },
-  {
-    image: "custom",
-    alt: "Colorful paintbrushes for a creative design project",
-    description: "Something different? We’ll shape a website around your big idea.",
-    title: "Custom Build",
-  },
-];
+import ProjectGallery from "./ProjectGallery";
 
 const services = [
   {
@@ -138,32 +63,7 @@ export default function Home() {
             <h2 id="work-heading">Digital solutions for <span>every kind of business.</span></h2>
             <p>From your first idea to your next big step, we make websites that feel like you.</p>
           </div>
-          <div className="project-grid">
-            {projects.map((project, index) => (
-              <Link
-                aria-label={`Discuss a ${project.title.toLowerCase()} website`}
-                className="project-card"
-                href="/contact"
-                key={project.title}
-              >
-                <div className="project-image">
-                  <Image
-                    alt={project.alt}
-                    className="project-photo"
-                    fill
-                    priority={index < 3}
-                    sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw"
-                    src={`/projects/${project.image}.jpg`}
-                  />
-                  <span aria-hidden="true" className="project-arrow">↗</span>
-                </div>
-                <div className="project-caption">
-                  <p><span aria-hidden="true">•</span> {project.description}</p>
-                  <h3>{project.title}</h3>
-                </div>
-              </Link>
-            ))}
-          </div>
+          <ProjectGallery />
           <div className="work-cta">
             <p>Your business deserves a website of its own.</p>
             <Link className="button button-lime" href="/contact">Let&apos;s build yours <span aria-hidden="true">↗</span></Link>
