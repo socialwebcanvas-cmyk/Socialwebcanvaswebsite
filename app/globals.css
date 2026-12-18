@@ -380,6 +380,12 @@ button.project-card { width: 100%; padding: 0; border: 0; background: none; colo
   .hero { padding-top: 118px; }
 }
 @media (max-width: 760px) {
+  /* Keep the decorative watermarks much fainter on small screens */
+  .home-hero-wallpaper::before { opacity: .028; }
+  .home-hero-wallpaper::after { font-size: 230px; color: rgba(215,244,119,.03); }
+  .services-section::after, .dark-band::after { font-size: 190px; bottom: -70px; left: -40px; color: rgba(215,244,119,.03); }
+  .site-footer::after { font-size: 180px; color: rgba(215,244,119,.03); }
+  .intro-band::after { font-size: 210px; color: rgba(149,169,107,.07); }
   .section-wrap { width: min(100% - 40px, 560px); }
   .header-inner { width: calc(100% - 40px); height: 70px; }
   .brand img { width: 101px; height: 66px; }
